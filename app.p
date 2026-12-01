@@ -160,13 +160,14 @@ with g1:
     h["grande"] = h["x0"] >= 140
     pct_peq = (v["diametro_m"] < 100).mean() * 100
     titulo = f"{pct_peq:.0f}% mide menos de 100 m; el mayor llega a {v['diametro_m'].max():.0f} m (azul: ≥140 m)"
-    ch = (
+      ch = (
         alt.Chart(h)
         .mark_bar()
         .encode(
             x=alt.X("x0:Q", scale=alt.Scale(type="log"), title="Diámetro estimado (m, escala log)"),
             x2="x1:Q",
             y=alt.Y("n:Q", title="Número de asteroides"),
+            y2=alt.datum(0),
             color=alt.condition("datum.grande", alt.value(AZUL), alt.value(GRIS)),
             tooltip=["x0", "x1", "n"],
         )
